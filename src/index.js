@@ -66,10 +66,28 @@ function Header() {
 }
 
 function Menu() {
+  const pizzaLength = pizzaData.length;
   return (
     <main className="menu">
       <h2>Our Menu</h2>
-      <Pizza
+
+      {pizzaLength > 0 ? (
+        <ul className="pizzas">
+          {pizzaData.map((pizza) => (
+            <Pizza
+              name={pizza.name}
+              recipie={pizza.ingredients}
+              imageName={pizza.photoName}
+              price={pizza.price}
+              key={pizza.name}
+            />
+          ))}
+        </ul>
+      ) : (
+        <p> We are Currently working on our menu</p>
+      )}
+
+      {/* <Pizza
         name="Pizza Spinaci"
         recipie="Tomato, mozarella, spinach, and ricotta cheese"
         imageName="/pizzas/spinaci.jpg"
@@ -80,31 +98,37 @@ function Menu() {
         recipie="Tomato, mozarella"
         imageName="/pizzas/funghi.jpg"
         price="12"
-      />
+      /> */}
     </main>
   );
 }
 function Pizza({ name, recipie, imageName, price }) {
   return (
-    <div className="pizza">
+    <li className="pizza">
       <img src={imageName} alt="Pizza Spinaci"></img>
       <div>
         <h3>{name}</h3>
         <p>{recipie}</p>
-        <span>{price}</span>
+        <span>{+price + 10}</span>
       </div>
-    </div>
+    </li>
   );
 }
 function Footer() {
   const hour = new Date().getHours();
   const openHour = 12;
   const closeHour = 22;
-  const isOpen = hour >= openHour && hour <= closeHour;
+  let isOpen = hour >= openHour && hour <= closeHour;
   console.log(isOpen);
+  isOpen = true;
   return (
     <footer className="footer">
-      {new Date().toLocaleTimeString()}. We are currently open
+      <div className="order">
+        {isOpen && (
+          <p>We are open until {closeHour}:00 come visit us or order online</p>
+        )}
+        <button className="btn"> Order</button>
+      </div>
     </footer>
   );
   //   return React.createElement("footer", null, "We are currently open");
