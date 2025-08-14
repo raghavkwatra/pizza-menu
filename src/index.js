@@ -79,6 +79,7 @@ function Menu() {
               recipie={pizza.ingredients}
               imageName={pizza.photoName}
               price={pizza.price}
+              soldOut={pizza.soldOut}
               key={pizza.name}
             />
           ))}
@@ -102,14 +103,14 @@ function Menu() {
     </main>
   );
 }
-function Pizza({ name, recipie, imageName, price }) {
+function Pizza({ name, recipie, imageName, price, soldOut }) {
   return (
-    <li className="pizza">
+    <li className={`pizza ${soldOut ? "sold-out" : ""}`}>
       <img src={imageName} alt="Pizza Spinaci"></img>
       <div>
         <h3>{name}</h3>
         <p>{recipie}</p>
-        <span>{+price + 10}</span>
+        <span>{soldOut ? "SOLD OUT" : +price + 10}</span>
       </div>
     </li>
   );
